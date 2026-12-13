@@ -4,103 +4,617 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Khaled Alhamadi | Engineering Portfolio</title>
-    <meta name="description" content="Electrical Engineering portfolio showcasing projects, experience and certifications.">
+
+    <title>Khaled Alhamadi | Electrical Engineering Portfolio</title>
+
+    <meta name="description" content="Khaled Alhamadi's electrical engineering portfolio, featuring engineering projects, technical experience, and certifications.">
 
     <style>
+        :root {
+            --navy: #101d32;
+            --navy-light: #1b304d;
+            --blue: #3978b9;
+            --blue-light: #eaf2fb;
+            --background: #f4f6f9;
+            --white: #ffffff;
+            --text: #253247;
+            --muted: #68778b;
+            --border: #e3e8ef;
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
         body {
             margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f5f7fa;
-            color: #202b3c;
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
             line-height: 1.7;
         }
 
-        header {
-            background: #14283f;
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: min(1100px, 90%);
+            margin: auto;
+        }
+
+        /* Navigation */
+
+        nav {
+            background: var(--navy);
             color: white;
-            padding: 65px 20px;
-            text-align: center;
+            padding: 18px 0;
         }
 
-        header h1 {
-            font-size: 38px;
-            margin-bottom: 8px;
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
         }
 
-        header p {
-            color: #cbd5e1;
+        .brand {
+            font-size: 19px;
+            font-weight: bold;
+            letter-spacing: 0.3px;
         }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #d5deea;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        /* Hero */
+
+        .hero {
+            background: linear-gradient(125deg, #101d32, #203d60);
+            color: white;
+            padding: 105px 0 95px;
+        }
+
+        .hero-content {
+            max-width: 760px;
+        }
+
+        .eyebrow {
+            color: #a9c8ec;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 6vw, 60px);
+            line-height: 1.15;
+            margin: 15px 0;
+        }
+
+        .hero h2 {
+            font-size: 22px;
+            font-weight: normal;
+            color: #d5e1ef;
+            margin: 0 0 15px;
+        }
+
+        .hero p {
+            color: #c3d0e0;
+            max-width: 650px;
+            margin-bottom: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 11px 21px;
+            border-radius: 6px;
+            background: var(--blue);
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            margin: 5px 8px 5px 0;
+            transition: background 0.2s;
+        }
+
+        .button:hover {
+            background: #2b6199;
+        }
+
+        .button-outline {
+            background: transparent;
+            border: 1px solid #8ca6c4;
+        }
+
+        .button-outline:hover {
+            background: #ffffff18;
+        }
+
+        /* Main sections */
 
         main {
-            max-width: 900px;
-            margin: 40px auto;
-            padding: 0 20px;
+            padding: 55px 0;
         }
 
         section {
-            background: white;
-            padding: 25px;
-            margin-bottom: 20px;
-            border-radius: 10px;
+            margin-bottom: 55px;
+            scroll-margin-top: 25px;
         }
 
-        a {
-            color: #1769aa;
+        .section-heading {
+            margin-bottom: 25px;
+        }
+
+        .section-heading span {
+            color: var(--blue);
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+        }
+
+        .section-heading h2 {
+            font-size: 29px;
+            color: var(--navy);
+            margin: 5px 0;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .panel {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 27px;
+        }
+
+        /* About */
+
+        .about-text {
+            max-width: 850px;
+            color: #526176;
+        }
+
+        .focus-areas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--blue-light);
+            color: #285b8d;
+            border-radius: 5px;
+            padding: 6px 11px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Experience */
+
+        .experience-title {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .experience-title h3 {
+            color: var(--navy);
+            margin: 0;
+        }
+
+        .experience-title span {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .panel ul {
+            padding-left: 20px;
+            color: #526176;
+        }
+
+        /* Projects */
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .project-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px #152b4510;
+        }
+
+        .project-banner {
+            min-height: 115px;
+            background: linear-gradient(120deg, #172d49, #376b9d);
+            color: white;
+            display: flex;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .project-banner span {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #d6e6f8;
+        }
+
+        .project-content {
+            padding: 22px;
+        }
+
+        .project-content h3 {
+            color: var(--navy);
+            margin: 0 0 9px;
+            font-size: 19px;
+        }
+
+        .project-content p {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 0 0 16px;
+        }
+
+        /* Certificates */
+
+        .certificate-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .certificate {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 19px;
+        }
+
+        .certificate h3 {
+            font-size: 15px;
+            color: var(--navy);
+            margin: 0 0 7px;
+        }
+
+        .certificate p {
+            color: var(--muted);
+            font-size: 13px;
+            margin: 0;
+        }
+
+        /* Contact and footer */
+
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .contact-link {
+            color: var(--blue);
+            font-weight: bold;
+            font-size: 14px;
         }
 
         footer {
+            background: var(--navy);
+            color: #b9c7d8;
             text-align: center;
-            padding: 25px;
-            color: #64748b;
+            padding: 25px 15px;
+            font-size: 13px;
+        }
+
+        /* Mobile layout */
+
+        @media (max-width: 700px) {
+            .nav-content {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero {
+                padding: 75px 0;
+                text-align: center;
+            }
+
+            .project-grid,
+            .certificate-list {
+                grid-template-columns: 1fr;
+            }
+
+            .experience-title {
+                flex-direction: column;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <header>
-        <h1>Khaled Alhamadi</h1>
-        <p>Electrical Engineering | Projects | Technical Experience</p>
-    </header>
+    <nav>
+        <div class="container nav-content">
+            <a href="#" class="brand">Khaled Alhamadi</a>
 
-    <main>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#experience">Experience</a>
+                <a href="#projects">Projects</a>
+                <a href="#certifications">Certifications</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
 
-        <section>
-            <h2>About Me</h2>
+    <header class="hero">
+        <div class="container hero-content">
+            <div class="eyebrow">Electrical Engineering Portfolio</div>
+
+            <h1>Khaled Alhamadi</h1>
+
+            <h2>Electrical Engineer</h2>
+
             <p>
                 Electrical Engineering graduate with First-Class Honors,
-                interested in electrical power, automation and control systems.
+                interested in electrical power systems, automation,
+                control, and embedded technologies.
+                This portfolio presents selected engineering projects,
+                technical experience, and professional development.
             </p>
+
+            <a href="#projects" class="button">Explore Projects</a>
+
+            <!-- Add your CV PDF path to the link below -->
+            <a href="#" class="button button-outline">Download CV</a>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- ABOUT -->
+
+        <section id="about">
+            <div class="section-heading">
+                <span>Introduction</span>
+                <h2>About Me</h2>
+            </div>
+
+            <div class="panel">
+                <p class="about-text">
+                    I am an Electrical Engineering graduate from the
+                    University of Prince Mugrin, graduating with
+                    First-Class Honors. My academic background and
+                    practical experience have developed my interests
+                    across electrical power, automation, control systems,
+                    and embedded technologies.
+
+                    I use this portfolio to document selected projects,
+                    technical work, and continued professional development.
+                </p>
+
+                <div class="focus-areas">
+                    <span class="tag">Electrical Power</span>
+                    <span class="tag">Automation & Control</span>
+                    <span class="tag">Embedded Systems</span>
+                    <span class="tag">Signal Processing</span>
+                </div>
+            </div>
         </section>
 
-        <section>
-            <h2>Professional Experience</h2>
-            <p>
-                Electrical Engineering Intern — Control Dash Systems.
-            </p>
+        <!-- EXPERIENCE -->
+
+        <section id="experience">
+            <div class="section-heading">
+                <span>Professional Background</span>
+                <h2>Experience</h2>
+            </div>
+
+            <div class="panel">
+                <div class="experience-title">
+                    <h3>Electrical Engineering Intern</h3>
+                    <span>Control Dash Systems · Riyadh</span>
+                </div>
+
+                <p>
+                    Practical exposure to electrical control and power
+                    quality applications, including:
+                </p>
+
+                <ul>
+                    <li>Variable Frequency Drives (VFDs) and motor control.</li>
+                    <li>Power factor correction and power quality solutions.</li>
+                    <li>Active harmonic filters and voltage stabilizers.</li>
+                    <li>ATS/AMF systems and electrical control panels.</li>
+                    <li>Technical support and electrical site visits.</li>
+                </ul>
+            </div>
         </section>
 
-        <section>
-            <h2>Engineering Projects</h2>
-            <p>More project details coming soon.</p>
+        <!-- PROJECTS -->
+
+        <section id="projects">
+            <div class="section-heading">
+                <span>Selected Technical Work</span>
+                <h2>Engineering Projects</h2>
+                <p>
+                    A selection of academic and practical engineering projects.
+                </p>
+            </div>
+
+            <div class="project-grid">
+
+                <article class="project-card">
+                    <div class="project-banner">
+                        <span>Embedded Systems · IoT</span>
+                    </div>
+                    <div class="project-content">
+                        <h3>Smart Vertical Aeroponic Farming System</h3>
+                        <p>
+                            A sensor-based vertical farming project integrating
+                            an Arduino Uno R4 WiFi, environmental monitoring,
+                            and software-based data management.
+                        </p>
+                        <span class="tag">Graduation Project</span>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-banner">
+                        <span>Digital Signal Processing</span>
+                    </div>
+                    <div class="project-content">
+                        <h3>Digital Notch Filter Using MATLAB</h3>
+                        <p>
+                            Design and implementation of a digital notch
+                            filter for suppressing 50/60 Hz power-line
+                            interference.
+                        </p>
+                        <span class="tag">MATLAB</span>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-banner">
+                        <span>Communications · SDR</span>
+                    </div>
+                    <div class="project-content">
+                        <h3>Software-Defined FM Radio Receiver</h3>
+                        <p>
+                            An FM receiver project developed using GNU Radio,
+                            exploring software-defined radio and digital
+                            signal-processing concepts.
+                        </p>
+                        <span class="tag">GNU Radio</span>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-banner">
+                        <span>Embedded Systems · Control</span>
+                    </div>
+                    <div class="project-content">
+                        <h3>Arduino Stepper Motor Control</h3>
+                        <p>
+                            An embedded control project involving Arduino-based
+                            stepper motor operation and hardware interfacing.
+                        </p>
+                        <span class="tag">Arduino</span>
+                    </div>
+                </article>
+
+            </div>
         </section>
 
-        <section>
-            <h2>Certifications</h2>
-            <p>Professional and technical certifications.</p>
+        <!-- CERTIFICATIONS -->
+
+        <section id="certifications">
+            <div class="section-heading">
+                <span>Professional Development</span>
+                <h2>Certifications & Training</h2>
+                <p>
+                    Selected courses, workshops, and technical training.
+                </p>
+            </div>
+
+            <div class="certificate-list">
+
+                <article class="certificate">
+                    <h3>Embedded Software and Hardware Architecture</h3>
+                    <p>University of Colorado Boulder · Coursera</p>
+                    <p>March 20, 2025</p>
+                </article>
+
+                <article class="certificate">
+                    <h3>Engineering Economy</h3>
+                    <p>University of Prince Mugrin · Coursera</p>
+                    <p>May 15, 2025</p>
+                </article>
+
+                <article class="certificate">
+                    <h3>Electrical Vehicle Chargers (EVCs)</h3>
+                    <p>Saudi Council of Engineers (SCE)</p>
+                    <p>November 17, 2026</p>
+                </article>
+
+                <article class="certificate">
+                    <h3>Introduction to Arduino Workshop</h3>
+                    <p>University of Prince Mugrin · 1.5 Hours</p>
+                    <p>November 21, 2022</p>
+                </article>
+
+                <article class="certificate">
+                    <h3>Engineering Safer Futures: Introduction to HSE in Design</h3>
+                    <p>Saudi Council of Engineers (SCE)</p>
+                    <p>November 24, 2026</p>
+                </article>
+
+            </div>
         </section>
 
-        <section>
-            <h2>Contact</h2>
-            <p>Email: Your email address</p>
-            <p>LinkedIn: Your LinkedIn profile</p>
+        <!-- CONTACT -->
+
+        <section id="contact">
+            <div class="section-heading">
+                <span>Get in Touch</span>
+                <h2>Contact</h2>
+            </div>
+
+            <div class="panel">
+                <p>
+                    For professional opportunities, engineering discussions,
+                    or collaboration, feel free to contact me.
+                </p>
+
+                <div class="contact-links">
+                    <!-- Replace these placeholder links with your actual details -->
+                    <a class="contact-link" href="mailto:YOUR_EMAIL">Email</a>
+                    <a class="contact-link" href="YOUR_LINKEDIN_URL" target="_blank">LinkedIn</a>
+                    <a class="contact-link" href="https://github.com/khaledalhamadi" target="_blank">GitHub</a>
+                </div>
+            </div>
         </section>
 
     </main>
 
     <footer>
-        © 2026 Khaled Alhamadi
+        © 2026 Khaled Alhamadi · Electrical Engineering Portfolio
     </footer>
 
 </body>
